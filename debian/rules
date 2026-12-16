@@ -95,11 +95,19 @@ override_dh_dwz:
 
 # Some test files cannot be parsed correctly by dh_strip_nondeterminism,
 # because they are corrupted on purpose to test the go library.
+# the FIPS ones cannot be modified otherwise the self-check fails
 override_dh_strip_nondeterminism:
 	dh_strip_nondeterminism \
 	--exclude=usr/share/go-$(GOVER)/src/image/png/testdata/invalid-trunc.png \
 	--exclude=usr/share/go-$(GOVER)/src/archive/zip/testdata/test-baddirsz.zip \
-	--exclude=usr/share/go-$(GOVER)/src/archive/zip/testdata/comment-truncated.zip
+	--exclude=usr/share/go-$(GOVER)/src/archive/zip/testdata/comment-truncated.zip \
+	--exclude=usr/share/go-$(GOVER)/lib/fips140/v1.0.0-c2097c7c.zip \
+	--exclude=usr/share/go-$(GOVER)/lib/fips140/v1.26.0.zip
+
+# Do our own FIPS self-check to ensure nothing was tampered with
+execute_after_dh_strip_nondeterminism-indep:
+	cd debian/golang-$(GOVER)-src/usr/share/go-$(GOVER)/lib/fips140 && \
+		sed '/#.*$$/d' fips140.sum | awk '{print $$2" "$$1}' | sha256sum -c
 
 override_dh_shlibdeps:
 	dh_shlibdeps -Xtestdata -Xtest
