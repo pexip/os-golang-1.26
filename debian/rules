@@ -101,8 +101,7 @@ override_dh_strip_nondeterminism:
 	--exclude=usr/share/go-$(GOVER)/src/image/png/testdata/invalid-trunc.png \
 	--exclude=usr/share/go-$(GOVER)/src/archive/zip/testdata/test-baddirsz.zip \
 	--exclude=usr/share/go-$(GOVER)/src/archive/zip/testdata/comment-truncated.zip \
-	--exclude=usr/share/go-$(GOVER)/lib/fips140/v1.0.0-c2097c7c.zip \
-	--exclude=usr/share/go-$(GOVER)/lib/fips140/v1.26.0.zip
+	--exclude=usr/share/go-$(GOVER)/lib/fips140/
 
 # Do our own FIPS self-check to ensure nothing was tampered with
 execute_after_dh_strip_nondeterminism-indep:
